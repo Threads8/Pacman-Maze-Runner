@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pac-Man Maze Solver</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #181a1b;
+            color: #e0e0e0;
+            margin: 20px;
+        }
+        #mazeCanvas {
+            border: 2px solid #1976d2;
+            background: #10141c;
+            display: block;
+            margin-top: 10px;
+            box-shadow: 0 4px 24px #0080ff40;
+        }
+        #controls {
+            margin-bottom: 14px;
+        }
+        #controls label,
+        #controls input,
+        #controls select,
+        #controls button {
+            color: #e0e0e0;
+            background: #24272a;
+            border: 1px solid #444;
+            padding: 3px 7px;
+            margin: 2px 3px;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+        #controls button {
+            cursor: pointer;
+            background: #195cca;
+            color: #fff;
+            border: 1px solid #2595ff;
+            box-shadow: 0 2px 8px #0080ff20;
+            transition: background 0.2s;
+        }
+        #controls button:hover {
+            background: #316ee8;
+        }
+        #stats {
+            font-weight: bold;
+            margin-top: 12px;
+            color: #ffe084;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 4px #222;
+        }
+        input[type="range"] {
+            accent-color: #2595ff;
+            background: #181a1b;
+        }
+        @media (max-width: 600px) {
+            #mazeCanvas { width: 98vw; height: 98vw; }
+        }
+    </style>
+</head>
+<body>
+<div id="controls">
+    <label for="algorithmSelect">Algorithm:</label>
+    <select id="algorithmSelect">
+        <option value="bfs">BFS (Shortest Path)</option>
+        <option value="dfs">DFS</option>
+    </select>
+    <button id="solveBtn">Solve</button>
+    <button id="resetBtn">Reset</button>
+    <label for="gridSizeInput">Grid:</label>
+    <input type="number" id="gridSizeInput" min="5" max="50" value="12" />
+    <label for="speedSlider">Speed (ms): </label>
+    <input type="range" id="speedSlider" min="10" max="400" value="80" />
+</div>
+<canvas id="mazeCanvas" width="480" height="480"></canvas>
+<div id="stats"></div>
+<script src="interactive_maze.js"></script>
+</body>
+</html>
